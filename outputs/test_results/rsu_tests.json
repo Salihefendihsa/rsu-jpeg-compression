@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "total_bits": 100000,
+    "passed": 4,
+    "failed": 0
+  },
+  "tests": {
+    "monobit": {
+      "test_name": "Monobit (Frekans) Testi",
+      "total_bits": 100000,
+      "zeros": 50273,
+      "ones": 49727,
+      "zero_ratio": 0.50273,
+      "one_ratio": 0.49727,
+      "test_statistic": 1.726603602451935,
+      "p_value": 0.08423887852038937,
+      "passed": true,
+      "interpretation": "✓ BAŞARILI: 0=50.27%, 1=49.73%"
+    },
+    "chi_square": {
+      "test_name": "Ki-Kare Testi",
+      "num_blocks": 12500,
+      "chi_square_statistic": 245.89184000000031,
+      "degrees_of_freedom": 255,
+      "p_value": 0.6475096910574157,
+      "passed": true,
+      "interpretation": "✓ BAŞARILI: χ²=245.89"
+    },
+    "runs": {
+      "test_name": "Runs (Mislin) Testi",
+      "total_runs": 50141,
+      "expected_runs": 49999.50942,
+      "z_statistic": 0.6327839744144664,
+      "p_value": 0.5268747233040008,
+      "passed": true,
+      "interpretation": "✓ BAŞARILI: 50141 run"
+    },
+    "autocorrelation": {
+      "test_name": "Otokorelasyon Testi",
+      "lag": 1,
+      "correlation_coefficient": -0.0028100281002810027,
+      "z_statistic": -0.8886044655407499,
+      "p_value": 0.3742156903041809,
+      "passed": true,
+      "interpretation": "✓ BAŞARILI: r=-0.0028"
+    }
+  }
+}

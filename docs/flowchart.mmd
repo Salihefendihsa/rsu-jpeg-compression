@@ -1,0 +1,104 @@
+```mermaid
+flowchart TB
+    subgraph RSU ["RSÜ (Rastgele Sayı Üreteci)"]
+        A[Seed Girişi] --> B[Durum Başlatma]
+        B --> C[Warmup 16 iterasyon]
+        C --> D{Sayı Üret}
+        D --> E[Mix Fonksiyonu]
+        E --> F{Tek/Çift?}
+        F -->|Tek| G[Sol Rotasyon + XOR PRIME_A]
+        F -->|Çift| H[Sağ Rotasyon + XOR PRIME_B]
+        G --> I[Modüler Toplama]
+        H --> I
+        I --> J[XOR Shift Karıştırma]
+        J --> K[Çıktı Üret]
+        K --> L[Durum Güncelle]
+        L --> D
+    end
+
+    subgraph TESTS ["İstatistiksel Testler"]
+        M[Bit Dizisi] --> N[Monobit Testi]
+        M --> O[Ki-Kare Testi]
+        M --> P[Runs Testi]
+        M --> Q[Otokorelasyon]
+        N --> R{P-değeri >= 0.01?}
+        O --> R
+        P --> R
+        Q --> R
+        R -->|Evet| S[✓ Test Başarılı]
+        R -->|Hayır| T[✗ Test Başarısız]
+    end
+
+    subgraph QUANT ["Quantization Tablosu Üretimi"]
+        U[RSU Çıktısı] --> V[64 Değer Üret]
+        V --> W[0-1 Normalize Et]
+        W --> X[Frekans Ağırlıkları Uygula]
+        X --> Y[1-255 Ölçekle]
+        Y --> Z[Zigzag Sırasına Yerleştir]
+        Z --> AA[8x8 Quant Tablosu]
+    end
+
+    subgraph JPEG ["JPEG Sıkıştırma Pipeline"]
+        BB[Görüntü Girişi] --> CC[8x8 Bloklara Ayır]
+        CC --> DD[128 Çıkar]
+        DD --> EE[2D DCT Uygula]
+        EE --> FF{Quant Tablosu Seç}
+        FF -->|RSU| GG[RSU Tablosu]
+        FF -->|Standart| HH[JPEG Standart]
+        GG --> II[Quantize]
+        HH --> II
+        II --> JJ[Dequantize]
+        JJ --> KK[2D IDCT]
+        KK --> LL[128 Ekle]
+        LL --> MM[Yeniden Oluşturulmuş Görüntü]
+    end
+
+    subgraph EVAL ["Performans Değerlendirme"]
+        NN[Orijinal Görüntü] --> OO[PSNR Hesapla]
+        MM --> OO
+        NN --> PP[SSIM Hesapla]
+        MM --> PP
+        II --> QQ[Sparsity Hesapla]
+        OO --> RR[Karşılaştırma Raporu]
+        PP --> RR
+        QQ --> RR
+    end
+
+    K --> M
+    K --> U
+    AA --> FF
+    RR --> SS[📊 Sonuç Tablosu]
+
+    style RSU fill:#e3f2fd
+    style TESTS fill:#fff3e0
+    style QUANT fill:#e8f5e9
+    style JPEG fill:#fce4ec
+    style EVAL fill:#f3e5f5
+```
+
+## Akış Şeması Açıklaması
+
+### 1. RSÜ (Rastgele Sayı Üreteci)
+- **Giriş**: Seed (başlangıç değeri)
+- **İşlem**: Durum başlatma, warmup, karıştırma döngüsü
+- **Çıkış**: Deterministik rastgele sayılar
+
+### 2. İstatistiksel Testler
+- **Giriş**: Bit dizisi
+- **İşlem**: 4 farklı test uygulanır
+- **Çıkış**: Her test için P-değeri ve başarı durumu
+
+### 3. Quantization Tablosu
+- **Giriş**: RSU rastgele sayıları
+- **İşlem**: Normalizasyon, ağırlıklandırma, zigzag yerleşim
+- **Çıkış**: 8x8 quantization matrisi
+
+### 4. JPEG Pipeline
+- **Giriş**: Görüntü
+- **İşlem**: Blok ayırma → DCT → Quantization → Dequantization → IDCT
+- **Çıkış**: Sıkıştırılmış görüntü
+
+### 5. Değerlendirme
+- **Giriş**: Orijinal ve sıkıştırılmış görüntüler
+- **İşlem**: PSNR, SSIM, Sparsity hesaplama
+- **Çıkış**: Karşılaştırmalı performans raporu

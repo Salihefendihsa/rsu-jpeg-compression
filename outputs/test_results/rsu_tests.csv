@@ -1,0 +1,5 @@
+Test,Sonuç,P-Değeri,Yorum
+Monobit (Frekans) Testi,✓,0.084239,"✓ BAŞARILI: 0=50.27%, 1=49.73%"
+Ki-Kare Testi,✓,0.647510,✓ BAŞARILI: χ²=245.89
+Runs (Mislin) Testi,✓,0.526875,✓ BAŞARILI: 50141 run
+Otokorelasyon Testi,✓,0.374216,✓ BAŞARILI: r=-0.0028
